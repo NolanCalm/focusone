@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusOne</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    .container {
+      padding: 24px;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .task-section {
+      margin-bottom: 24px;
+    }
+
+    .task-display {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+      border: 2px solid #e0e0e0;
+      transition: border-color 0.2s;
+    }
+
+    .task-display:focus-within {
+      border-color: #007aff;
+    }
+
+    .task-display.empty {
+      color: #999;
+      font-weight: 400;
+    }
+
+    .task-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+      text-align: center;
+      resize: none;
+    }
+
+    .task-input::placeholder {
+      color: #999;
+    }
+
+    .timer-section {
+      margin-bottom: 24px;
+    }
+
+    .timer {
+      text-align: center;
+      background: #007aff;
+      color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .timer-time {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .timer-status {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: #007aff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0056b3;
+    }
+
+    .btn-secondary {
+      background: #e5e5e5;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d5d5d5;
+    }
+
+    .braindump-section {
+      margin-bottom: 16px;
+    }
+
+    .braindump-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .braindump-box {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #333;
+      resize: none;
+      width: 100%;
+      min-height: 80px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .braindump-box::placeholder {
+      color: #999;
+    }
+
+    .braindump-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .footer a {
+      color: #007aff;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>FocusOne</h1>
+      <p>One task at a time. No overwhelm.</p>
+    </div>
+
+    <div class="task-section">
+      <div class="task-display" id="taskDisplay">
+        <textarea
+          class="task-input"
+          id="taskInput"
+          placeholder="What's your ONE task?"
+          rows="2"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="timer-section">
+      <div class="timer">
+        <div class="timer-time" id="timerTime">25:00</div>
+        <div class="timer-status" id="timerStatus">Ready to focus</div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="startBtn">Start</button>
+        <button class="btn btn-secondary" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="braindump-section">
+      <div class="braindump-label">Brain Dump (capture thoughts, don't organize)</div>
+      <textarea
+        class="braindump-box"
+        id="brainDumpBox"
+        placeholder="Jot down anything on your mind... then clear and focus"
+        rows="3"
+      ></textarea>
+      <div class="braindump-controls">
+        <button class="btn btn-secondary" id="clearBrainDumpBtn" style="width: 100%">Clear Brain Dump</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Tasks stay on your device • No account required</p>
+      <p><a href="https://github.com/polo/focusone" target="_blank">Open Source on GitHub</a></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
